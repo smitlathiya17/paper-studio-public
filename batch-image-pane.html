@@ -1,0 +1,22 @@
+<div id="imgBatchPane" hidden><section class="card"><section class="work" aria-labelledby="batchImageTitle">
+<h2 id="batchImageTitle">Batch Resize &amp; Convert</h2>
+<p>Apply one set of dimensions and a format to multiple images, then download them together in a ZIP.</p>
+<div class="drop" id="batchImageDrop"><div><button id="batchImageAdd">Choose images</button><small>or drop multiple images here</small></div><input id="batchImageIn" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.heic,.heif,.gif,.avif,.bmp,image/jpeg,image/png,image/webp,image/heic,image/heif,image/gif,image/avif,image/bmp" hidden></div>
+<p class="helper">Up to 40 files, 40 MB each, and 120 MB total. HEIC depends on your browser. Animated images export as stills.</p>
+<div id="batchImageWork" hidden>
+<div class="pagehead"><div><h3>Images in this batch</h3><p id="batchImageCount" class="summary"></p></div><button id="batchImageClear">Clear all</button></div>
+<ol id="batchImageList" aria-label="Images in this batch"></ol>
+<div class="photoSettings"><fieldset><legend>Resize</legend>
+<label for="batchImageMode">Resize mode</label><select id="batchImageMode"><option value="fit">Fit inside dimensions</option><option value="original">Keep original dimensions</option><option value="exact">Set exact dimensions (may stretch)</option></select>
+<div id="batchImageSize"><div class="photoSizing"><div><label for="batchImageWidth">Width (px)</label><input id="batchImageWidth" type="number" min="1" max="8192" step="1" value="1600"></div><div><label for="batchImageHeight">Height (px)</label><input id="batchImageHeight" type="number" min="1" max="8192" step="1" value="1600"></div></div>
+<label class="choice" id="batchImageUpscaleBox"><input id="batchImageUpscale" type="checkbox"> Enlarge smaller images to fit</label></div>
+<p id="batchImageSizeHint" class="helper">Keeps each image’s proportions, without cropping.</p>
+</fieldset><fieldset><legend>Format</legend>
+<label for="batchImageFormat">Output format</label><select id="batchImageFormat"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select>
+<p class="helper" id="batchImageFormatHint">JPG fills transparent areas with white.</p>
+<div id="batchImageQualityBox"><label for="batchImageQuality">Quality <span id="batchImageQualityValue">85%</span></label><input id="batchImageQuality" type="range" value="85" min="10" max="100" step="1"></div>
+</fieldset></div>
+<div class="photoActions"><button id="batchImageGo" class="primary">Create image ZIP</button><button id="batchImageCancel" hidden>Cancel</button><div id="batchImageOut" class="downloads downloadbox"></div></div>
+</div>
+<p id="batchImageStatus" class="status" role="status" aria-atomic="true"></p>
+</section></section><button class="demo" id="batchImageDemo">Load batch example images</button></div>

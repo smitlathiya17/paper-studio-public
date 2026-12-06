@@ -1,0 +1,91 @@
+from pathlib import Path
+import re
+from base64 import b64encode
+from sys import argv
+from ocr_assets import assets_json, license_text
+from font_assets import font_styles, font_notices
+base = Path(__file__).parent
+if len(argv) != 5:
+    raise SystemExit('Usage: build.py PDF_LIB_JS PDFJS_MJS PDFJS_WORKER_MJS OCR_ARCHIVE_DIR')
+ocr_archives = Path(argv[4])
+vendor = Path(argv[1]).read_text().split('//# sourceMappingURL=')[0]
+license_notice = (base / 'THIRD-PARTY-LICENSE.txt').read_text().replace('--', '—')
+html = (base / 'interface.html').read_text()
+html = html.replace('/* VENDOR */', vendor.replace('</script', '<\\/script')).replace('/* ENGINE */', (base / 'engine.js').read_text()).replace('/* APP */', (base / 'app.js').read_text())
+# Use the prebundled browser portions directly rather than importing blob URLs.
+# PDF.js detects its preloaded WorkerMessageHandler and uses its in-page transport.
+def classic_bundle(path, global_name):
+    raw = Path(path).read_text().split('//# sourceMappingURL=')[0]
+    match = re.search(r'export\{([^{}]+)\};\s*$', raw)
+    if not match:
+        raise ValueError('Unsupported PDF.js build: '+path)
+    pairs = [p.strip().split(' as ') for p in match.group(1).split(',')]
+    exports = ','.join((p[-1]+':'+p[0]) for p in pairs)
+    body = raw[:match.start()].replace('import.meta.url', '""')
+    return "(()=>{'use strict';\n"+body+"\nglobalThis."+global_name+"={"+exports+"};})();"
+
+html = html.replace('/* PDF_WORKER */', b64encode(classic_bundle(argv[3], 'pdfjsWorker').encode()).decode())
+html = html.replace('/* PDFJS */', b64encode(classic_bundle(argv[2], 'paperPDFJS').encode()).decode())
+html = html.replace('/* PREVIEW */', (base / 'preview.js').read_text())
+html = html.replace('/* ORGANIZE */', (base / 'organize.js').read_text())
+html = html.replace('/* COMPRESS */', (base / 'compress.js').read_text())
+html = html.replace('/* ANNOTATE */', (base / 'annotate.js').read_text())
+html = html.replace('/* STAMP */', (base / 'stamp.js').read_text())
+html = html.replace('/* TEXT_ENGINE */', (base / 'text-engine.js').read_text())
+html = html.replace('/* EDIT_TEXT */', (base / 'edit-text.js').read_text())
+html = html.replace('/* FILL_ENGINE */', (base / 'fill-engine.js').read_text())
+html = html.replace('/* FILL_SIGN */', (base / 'fill-sign.js').read_text())
+html = html.replace('/* IMAGE_EXPORT */', (base / 'image-export.js').read_text())
+html = html.replace('/* ZIP */', (base / 'zip.js').read_text())
+html = html.replace('/* WORD_ENGINE */', (base / 'word-engine.js').read_text())
+html = html.replace('/* WORD_EXPORT */', (base / 'word-export.js').read_text())
+html = html.replace('/* PHOTO_ENGINE */', (base / 'photo-engine.js').read_text())
+html = html.replace('/* PHOTO */', (base / 'photo.js').read_text())
+html = html.replace('/* CROP_ENGINE */', (base / 'crop-engine.js').read_text())
+html = html.replace('/* CROP */', (base / 'crop.js').read_text())
+html = html.replace('/* IMAGES_TO_PDF */', (base / 'images-to-pdf.js').read_text())
+html = html.replace('/* IMAGE_MARKS */', (base / 'image-marks.js').read_text())
+html = html.replace('<!-- METADATA_PANE -->', (base / 'metadata-pane.html').read_text())
+html = html.replace('/* IMAGE_METADATA */', (base / 'image-metadata.js').read_text())
+html = html.replace('<!-- BATCH_IMAGE_PANE -->', (base / 'batch-image-pane.html').read_text())
+html = html.replace('/* BATCH_IMAGE */', (base / 'batch-image.js').read_text())
+html = html.replace('<!-- OCR_PANE -->', (base / 'ocr-pane.html').read_text())
+html = html.replace('/* OCR_ASSETS */', assets_json(ocr_archives))
+html = html.replace('/* IMAGE_OCR */', (base / 'ocr.js').read_text())
+html = html.replace('<!-- UTILITIES_PANE -->', (base / 'utilities-pane.html').read_text())
+html = html.replace('/* UNIT_ENGINE */', (base / 'unit-engine.js').read_text())
+html = html.replace('/* UTILITIES */', (base / 'utilities.js').read_text())
+html = html.replace('<!-- QR_PANE -->', (base / 'qr-pane.html').read_text())
+html = html.replace('/* QR_VENDOR */', (base / 'qr-vendor.js').read_text().replace('</script', '<\\/script'))
+html = html.replace('/* QR_ENGINE */', (base / 'qr-engine.js').read_text())
+html = html.replace('/* QR_APP */', (base / 'qr.js').read_text())
+html = html.replace('<!-- INTEREST_PANE -->', (base / 'interest-pane.html').read_text())
+html = html.replace('/* INTEREST_ENGINE */', (base / 'interest-engine.js').read_text())
+html = html.replace('/* INTEREST_APP */', (base / 'interest.js').read_text())
+html = html.replace('<!-- LOAN_PANE -->', (base / 'loan-pane.html').read_text())
+html = html.replace('/* LOAN_ENGINE */', (base / 'loan-engine.js').read_text())
+html = html.replace('/* LOAN_APP */', (base / 'loan.js').read_text())
+html = html.replace('<!-- UPC_PANE -->', (base / 'upc-pane.html').read_text())
+html = html.replace('/* UPC_ENGINE */', (base / 'upc-engine.js').read_text())
+html = html.replace('/* UPC_APP */', (base / 'upc.js').read_text())
+html = html.replace('<!-- DATETIME_PANE -->', (base / 'datetime-pane.html').read_text())
+html = html.replace('/* DATETIME_ENGINE */', (base / 'datetime-engine.js').read_text())
+html = html.replace('/* DATETIME_APP */', (base / 'datetime.js').read_text())
+html = html.replace('<!-- VACATION_PANE -->', (base / 'vacation-pane.html').read_text())
+html = html.replace('/* VACATION_ENGINE */', (base / 'vacation-engine.js').read_text())
+html = html.replace('/* VACATION_APP */', (base / 'vacation.js').read_text())
+html = html.replace('<!-- SPLIT_BILL_PANE -->', (base / 'split-bill-pane.html').read_text())
+html = html.replace('/* SPLIT_BILL_ENGINE */', (base / 'split-bill-engine.js').read_text())
+html = html.replace('/* SPLIT_BILL_APP */', (base / 'split-bill.js').read_text())
+html = html.replace('<!-- FONTS_PANE -->', (base / 'fonts-pane.html').read_text())
+html = html.replace('/* FONTS_CSS */', font_styles())
+html = html.replace('/* FONTS_APP */', (base / 'fonts.js').read_text())
+license_notice += font_notices().replace('--','—')
+license_notice += '\n\n' + (base / 'QR-LICENSE.txt').read_text().replace('--', '—')
+license_notice += '\n\nPDF.js (Apache 2.0)\n' + (base / 'PDFJS-LICENSE.txt').read_text().replace('--','—')
+license_notice += '\n\n' + license_text(ocr_archives).replace('--', '—')
+license_notice += '\n\n' + (base / 'OCR-THIRD-PARTY.txt').read_text().replace('--', '—')
+html = html.replace('<!doctype html>', '<!doctype html>\n<!--\n'+license_notice+'\n-->')
+(base/'dist').mkdir(exist_ok=True)
+(base/'paper-studio.html').write_text(html)
+(base/'dist/index.html').write_text(html)

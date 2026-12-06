@@ -1,0 +1,22 @@
+<div id="imgOcrPane" hidden>
+<style>
+.ocrPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.ocrPanel{margin:0;min-width:0;border:1px solid var(--line);border-radius:11px;background:#f8fbf9;padding:11px}.ocrPanel figcaption,.ocrPanel label{font-weight:650;margin:0 0 6px}.ocrPanel img{display:block;width:100%;height:auto;max-height:360px;object-fit:contain;background:white;border-radius:6px}.ocrPanel textarea{display:block;width:100%;min-height:240px;padding:10px;border:1px solid #a0b7ab;border-radius:8px;resize:vertical;color:var(--ink);font:inherit;line-height:1.48}.ocrPanel textarea:focus-visible{outline:3px solid #4b987e;outline-offset:2px}.ocrControls,.ocrExports{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.ocrControls button{margin:0}.ocrProgress{width:100%;height:10px;margin:10px 0 0;accent-color:var(--accent)}#ocrName{overflow-wrap:anywhere}@media(max-width:660px){.ocrPair{grid-template-columns:1fr}}
+</style>
+<section class="card" aria-label="Image text extraction workspace"><div class="work">
+<h2>Extract text from image</h2>
+<p>Turn printed English text in a screenshot or photo into editable text. The image and recognition stay in this browser, even offline.</p>
+<div class="drop" id="ocrDrop"><div><button id="ocrChoose">Choose image</button><small>or drop one JPG, PNG, or WebP here</small></div><input id="ocrIn" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden></div>
+<p id="ocrName" class="summary"></p>
+<div id="ocrWork" hidden>
+<label for="ocrMode">Text layout</label>
+<select id="ocrMode" aria-describedby="ocrLayoutHelp"><option value="3">Auto · documents and screenshots</option><option value="11">Scattered text · flyers and labels</option><option value="7">One line · item number or price</option></select>
+<p id="ocrLayoutHelp" class="helper">For small or rotated text, crop or straighten your image first.</p>
+<div class="ocrControls"><button id="ocrGo" class="primary" disabled>Extract text</button><button id="ocrCancel" hidden>Cancel extraction</button></div>
+<progress id="ocrProgress" class="ocrProgress" aria-label="Recognition progress" max="100" hidden></progress>
+<div class="ocrPair"><figure class="ocrPanel"><figcaption>Original image</figcaption><img id="ocrPreview" alt="Original image selected for text extraction"></figure>
+<div class="ocrPanel"><label for="ocrText">Recognized text</label><textarea id="ocrText" rows="9" disabled spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Extracted text appears here. You can edit it before copying or downloading." aria-describedby="ocrReview"></textarea><p id="ocrReview" class="helper">Check names, prices, and item numbers against the original. Small or blurry text and complex layouts can be misread.</p><div class="ocrExports"><button id="ocrCopy" disabled>Copy text</button><button id="ocrSave" disabled>Download .txt</button></div></div></div>
+</div>
+<p id="ocrStatus" class="status" role="status"></p>
+</div></section>
+<button id="ocrDemo" class="demo">Load text extraction example</button>
+</div>

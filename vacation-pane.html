@@ -1,0 +1,25 @@
+<div id="dtVacation" hidden>
+  <div class="interestInputs">
+    <div><label for="vacStart">First day off</label><input id="vacStart" type="date"></div>
+    <div><label for="vacEnd">Last day off</label><input id="vacEnd" type="date"></div>
+    <div><label for="vacProvince">Workplace jurisdiction</label><select id="vacProvince"></select></div>
+    <div id="vacQcSetting" hidden><label for="vacEaster">Quebec Easter holiday</label><select id="vacEaster"><option value="friday">Good Friday</option><option value="monday">Easter Monday</option></select></div>
+  </div>
+  <p class="helper">Both dates count. Assumes a Monday–Friday workweek. Holiday calendars cover 2026–2028.</p>
+  <details class="vacAdjust">
+    <summary>Adjust to your work calendar</summary>
+    <label class="choice"><input id="vacObserve" type="checkbox"> Estimate a substitute weekday for weekend holidays</label>
+    <p class="helper">This puts each weekend holiday on the next available weekday. It’s a planning assumption, not a confirmed day off. Leave it off and enter your employer’s substitute dates if you know them.</p>
+    <div class="interestInputs">
+      <div><label for="vacExtra">Extra days off</label><input id="vacExtra" type="text" autocomplete="off" maxlength="1000" placeholder="2027-12-27, 2027-12-28"></div>
+      <div><label for="vacWork">Holidays you still work</label><input id="vacWork" type="text" autocomplete="off" maxlength="1000" placeholder="2027-12-28"></div>
+    </div>
+    <p class="helper">Use YYYY-MM-DD, separated by commas. To move a holiday, enter the original date as worked and the new date as off.</p>
+  </details>
+  <p id="vacError" class="status error" role="status" hidden></p>
+  <div id="vacResult" hidden>
+    <div class="dtResult" role="status"><p id="vacLead" class="dtLead"></p><p id="vacSummary"></p></div>
+    <div id="vacExcluded" hidden><h3>Holidays in this range</h3><ul id="vacList"></ul></div>
+  </div>
+  <p class="helper interestNote">Check your employer’s calendar before booking time off, especially for substitute days and workplace-specific holidays. <a id="vacSource" target="_blank" rel="noopener noreferrer">Official holiday rules</a></p>
+</div>

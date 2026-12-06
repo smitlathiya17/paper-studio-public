@@ -1,0 +1,38 @@
+<section id="fontsPane" class="card" aria-labelledby="fontsHeading" hidden>
+  <div class="work ps-fonts">
+    <h2 id="fontsHeading">Fonts</h2>
+    <p>Type your own sample and compare typefaces used by brands with open alternatives inspired by their styles.</p>
+    <div class="ps-font-layout">
+      <div class="ps-font-controls">
+        <label for="psFontText">Your text</label>
+        <textarea id="psFontText" maxlength="400" rows="3" spellcheck="false">Paper Studio
+Make it yours.</textarea>
+        <div class="ps-font-fields">
+          <div><label for="psFontSize">Size (px)</label><input id="psFontSize" type="number" value="54" min="16" max="96" step="1"></div>
+          <div><label for="psFontWeight">Weight</label><select id="psFontWeight"><option value="400">Regular</option><option value="500">Medium</option><option value="600" selected>Semibold</option><option value="700">Bold</option></select></div>
+          <div><label for="psFontInk">Text colour</label><input id="psFontInk" type="color" value="#263246"></div>
+          <div><label for="psFontBg">Background</label><input id="psFontBg" type="color" value="#ffffff"></div>
+        </div>
+        <div class="ps-font-actions">
+          <button id="psFontCopy" type="button">Copy CSS</button>
+          <button id="psFontSave" type="button">Save PNG</button>
+          <button id="psFontReset" type="button">Reset</button>
+        </div>
+        <p id="psFontStatus" class="helper" role="status"></p>
+      </div>
+      <div>
+        <div class="ps-font-selected"><strong id="psFontName"></strong><span id="psFontBadge" class="ps-font-tag"></span></div>
+        <div id="psFontPreview" aria-label="Selected font preview"></div>
+        <p id="psFontDescription" class="helper"></p>
+      </div>
+    </div>
+    <div class="ps-font-library-heading"><h3>Font library</h3><label class="ps-font-search" for="psFontSearch">Find a font or brand<input id="psFontSearch" type="search" placeholder="Try Coach, Instagram, or serif"></label></div>
+    <div id="psFontList" class="ps-font-list" aria-label="Choose a font"></div>
+    <p id="psFontEmpty" hidden>No matching fonts.</p>
+    <details class="ps-font-notes"><summary>Sources and font licenses</summary>
+      <p>“Official” identifies an openly licensed brand typeface. “Inspired” identifies an independent substitute, not a brand’s original font. Brand names are design references. No brand logos are included, and these examples are not endorsed by the brands.</p>
+      <ul id="psFontSources"></ul>
+      <p>The bundled fonts are supplied under the SIL Open Font License 1.1; notices are included with this build. Your text stays in the browser. This tool styles text you enter; it doesn’t modify fonts inside an existing PDF or document. When pasting the CSS elsewhere, that page still needs access to the font.</p>
+    </details>
+  </div>
+</section>

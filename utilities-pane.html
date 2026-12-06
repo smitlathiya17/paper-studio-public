@@ -1,0 +1,31 @@
+<section id="utilitiesWorkspace" aria-labelledby="utilsHeading" hidden>
+  <h1 id="utilsHeading">Utilities, simplified.</h1>
+  <p class="lead">Calculators and creative tools, right in your browser.</p>
+  <nav class="imageNav" aria-label="Utility tool"><button id="utilUnitsTab" type="button" aria-controls="unitPane" aria-pressed="true">Unit Converter</button><button id="utilQrTab" type="button" aria-controls="qrPane" aria-pressed="false">QR Code Generator</button><button id="utilInterestTab" type="button" aria-controls="interestPane" aria-pressed="false">Compound Interest</button><button id="utilLoanTab" type="button" aria-controls="loanPane" aria-pressed="false">Loan Calculator</button><button id="utilUpcTab" type="button" aria-controls="upcPane" aria-pressed="false">UPC-A Barcode</button><button id="utilDateTimeTab" type="button" aria-controls="dateTimePane" aria-pressed="false">Date &amp; Time</button><button id="utilSplitBillTab" type="button" aria-controls="splitBillPane" aria-pressed="false">Split Bill</button><button id="utilFontsTab" type="button" aria-controls="fontsPane" aria-pressed="false">Fonts</button></nav>
+  <section id="unitPane" class="card" aria-labelledby="unitHeading"><div class="work unitWork">
+    <h2 id="unitHeading">Unit converter</h2><p>Choose a measurement and an input unit. Every result updates as you type.</p>
+    <div class="unitGrid">
+      <div><label for="unitCategory">Measurement</label><select id="unitCategory"></select></div>
+      <div><label for="unitValue">Value</label><input id="unitValue" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="100" value="1" aria-describedby="unitError"></div>
+      <div><label for="unitFrom">Input unit</label><select id="unitFrom"></select></div>
+    </div>
+    <p class="helper" id="unitNote"></p>
+    <p id="unitError" class="status error" role="status" hidden></p>
+    <div class="unitResultHeader">
+      <h3 id="unitResultsLabel">All conversions</h3>
+      <button id="unitCopyAll" type="button" disabled>Copy all</button>
+    </div>
+    <table class="unitTable" aria-labelledby="unitResultsLabel">
+      <thead><tr><th scope="col">Unit</th><th scope="col">Result</th><th scope="col" aria-label="Copy result"></th></tr></thead>
+      <tbody id="unitRows"></tbody>
+    </table>
+    <small id="unitCopyStatus" role="status" aria-atomic="true"></small>
+  </div></section>
+<!-- QR_PANE -->
+<!-- INTEREST_PANE -->
+<!-- LOAN_PANE -->
+<!-- UPC_PANE -->
+<!-- DATETIME_PANE -->
+<!-- SPLIT_BILL_PANE -->
+<!-- FONTS_PANE -->
+</section>

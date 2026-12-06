@@ -1,0 +1,25 @@
+<section id="upcPane" class="card" aria-labelledby="upcHeading" hidden><div class="work">
+  <h2 id="upcHeading">UPC-A Barcode</h2>
+  <p>Generate a UPC-A barcode from a product number, or check the final digit of an existing UPC.</p>
+  <div class="qrGrid">
+    <div>
+      <label for="upcValue">UPC digits</label>
+      <input id="upcValue" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="48" placeholder="e.g. 03600029145" aria-describedby="upcHelp upcStatus">
+      <p id="upcHelp" class="helper">Enter 11 digits to calculate the check digit, or 12 to validate it. Leading zeros are kept.</p>
+      <button id="upcExample" type="button">Try an example</button>
+      <p id="upcStatus" class="status" role="status" aria-atomic="true"></p>
+    </div>
+    <div class="qrResult">
+      <div class="qrStage upcStage">
+        <span id="upcEmpty">Your barcode will appear here.</span>
+        <canvas id="upcCanvas" role="img" aria-label="Generated UPC-A barcode" hidden></canvas>
+      </div>
+      <div class="qrButtons">
+        <button class="primary" id="upcPNG" type="button" disabled>Download PNG</button>
+        <button id="upcSVG" type="button" disabled>Download SVG</button>
+        <button id="upcCopy" type="button" disabled>Copy UPC</button>
+      </div>
+    </div>
+  </div>
+  <p class="helper">A valid check digit does not confirm that a UPC is assigned to a product. For retail labels, use your assigned GTIN and verify the final print.</p>
+</div></section>

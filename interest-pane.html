@@ -1,0 +1,26 @@
+<section id="interestPane" class="card" aria-labelledby="interestHeading" hidden><div class="work interestWork">
+  <h2 id="interestHeading">Compound Interest Calculator</h2>
+  <p>See how a starting balance and regular contributions could grow at a fixed rate.</p>
+  <div class="interestInputs">
+    <div><label for="ciInitial">Starting balance (CAD)</label><input id="ciInitial" type="number" min="0" max="1000000000000" step="any" inputmode="decimal" value="10000"></div>
+    <div><label for="ciMonthly">Monthly contribution (CAD)</label><input id="ciMonthly" type="number" min="0" max="1000000000000" step="any" inputmode="decimal" value="200"></div>
+    <div><label for="ciRate">Annual interest rate (%)</label><input id="ciRate" type="number" min="-99.99" max="100" step="any" inputmode="decimal" value="5"></div>
+    <div><label for="ciYears">Years</label><input id="ciYears" type="number" min="1" max="100" step="1" inputmode="numeric" value="10"></div>
+    <div><label for="ciFrequency">Compounding</label><select id="ciFrequency"><option value="1">Annually</option><option value="2">Semiannually</option><option value="4">Quarterly</option><option value="12" selected>Monthly</option><option value="365">Daily (365 days)</option></select></div>
+    <div><label for="ciTiming">Contributions made</label><select id="ciTiming"><option value="end" selected>End of each month</option><option value="start">Start of each month</option></select></div>
+  </div>
+  <p id="ciError" class="status error" role="status" hidden></p>
+  <div id="ciResults">
+    <dl class="interestSummary">
+      <div class="interestBalance"><dt>Projected balance</dt><dd id="ciBalance"></dd></div>
+      <div><dt>Total deposited</dt><dd id="ciPaid"></dd></div>
+      <div><dt>Interest earned or lost</dt><dd id="ciInterest"></dd></div>
+    </dl>
+    <p id="ciEffective" class="helper"></p>
+    <h3 id="ciTableTitle">Year-by-year breakdown</h3>
+    <div class="interestTableWrap" role="region" aria-labelledby="ciTableTitle" tabindex="0">
+      <table class="unitTable interestTable" aria-labelledby="ciTableTitle"><thead><tr><th scope="col">Year</th><th scope="col">Total deposited</th><th scope="col">Total interest</th><th scope="col">Balance</th></tr></thead><tbody id="ciRows"></tbody></table>
+    </div>
+  </div>
+  <p class="helper interestNote">This estimate uses a constant rate and an equivalent monthly growth rate for monthly deposits. It doesn’t include taxes, fees or inflation.</p>
+</div></section>

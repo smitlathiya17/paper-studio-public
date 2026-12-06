@@ -1,0 +1,42 @@
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const { PDFDocument, degrees } = require(path.resolve(process.argv[2]));
+const { create, parseRanges } = require('./engine.js');
+const e = create(PDFDocument);
+async function doc(widths) {
+ const pdf = await PDFDocument.create();
+ for (const width of widths) pdf.addPage([width, 500]);
+ return e.load(await pdf.save());
+}
+(async () => {
+ const a = await doc([321, 322, 323]), b = await doc([411, 412]);
+ const widths = async entries => (await e.load(await e.combine(entries))).getPages().map(p=>p.getWidth());
+ assert.deepEqual(await widths([{doc:b,pages:b.getPageIndices()},{doc:a,pages:a.getPageIndices()}]),[411,412,321,322,323]);
+ const groups = parseRanges('3, 1–2',3);
+ assert.deepEqual(await widths([{doc:a,pages:groups.flat()}]),[323,321,322]);
+ assert.deepEqual(await Promise.all(groups.map(pages=>widths([{doc:a,pages}]))),[[323],[321,322]]);
+ assert.deepEqual(await Promise.all(a.getPageIndices().map(i=>widths([{doc:a,pages:[i]}]))),[[321],[322],[323]]);
+ for (const s of ['', '4', '3–1','0','1,,2']) assert.throws(()=>parseRanges(s,3));
+ await assert.rejects(()=>e.load(Buffer.from('not a PDF')));
+ const fa={doc:await doc([101,102,103,104])}, fb={doc:await doc([201,202,203])};
+ const cards=f=>f.doc.getPageIndices().map(index=>({file:f,index}));
+ const initial=[...cards(fa),...cards(fb)];
+ const first=e.move(initial,5,e.before(initial,5,0));
+ const b3=first.findIndex(x=>x.file===fb&&x.index===2),a4=first.findIndex(x=>x.file===fa&&x.index===3);
+ const interleaved=e.move(first,b3,e.before(first,b3,a4));
+ assert.deepEqual(await widths(e.bundle(interleaved)),[202,101,102,103,203,104,201]);
+ assert.deepEqual(await widths(e.bundle(e.move(interleaved,4,4))),[202,101,102,203,103,104,201]);
+ assert.deepEqual(await widths(e.bundle(e.move(interleaved,0,interleaved.length))),[101,102,103,203,104,201,202]);
+ assert.throws(()=>e.move(interleaved,0,0));
+ const current=await doc([211,212,213,214]);
+ current.getPage(3).setRotation(degrees(90));
+ const result=await e.load(await e.organize(current,[{index:2,turn:270},{index:0,turn:90},{index:0,turn:0},{index:3,turn:90}],degrees));
+ assert.deepEqual(result.getPages().map(p=>p.getWidth()),[213,211,211,214]);
+ assert.deepEqual(result.getPages().map(p=>p.getRotation().angle),[270,90,0,180]);
+ assert.equal(current.getPage(0).getRotation().angle,0);
+ assert.equal(current.getPage(3).getRotation().angle,90);
+ assert.equal(current.getPageCount(),4);
+ await assert.rejects(()=>e.organize(current,[],degrees));
+ assert.equal(a.getPageCount(),3);
+ console.log('Passed: merge order, extraction, group split, individual split, invalid inputs, independent duplicate rotation, original rotations, originals unchanged.');
+})().catch(e=>{console.error(e);process.exitCode=1;});

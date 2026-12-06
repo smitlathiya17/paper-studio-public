@@ -1,0 +1,30 @@
+<section id="splitBillPane" class="card" aria-labelledby="billHeading" hidden><div class="work interestWork">
+  <h2 id="billHeading">Split Bill Calculator</h2>
+  <p>Split a bill evenly, or enter what each person ordered and share tax and tip proportionally.</p>
+  <div class="interestInputs">
+    <div><label for="billMode">Split method</label><select id="billMode"><option value="equal">Split evenly</option><option value="ordered">By what each person ordered</option></select></div>
+    <div id="billSubBox"><label for="billSubtotal">Bill subtotal before tax (CAD)</label><input id="billSubtotal" type="text" inputmode="decimal" maxlength="12" value="100.00" autocomplete="off"></div>
+    <div id="billCountBox"><label for="billPeople">Number of people</label><input id="billPeople" type="number" min="2" max="20" step="1" value="3"></div>
+    <div><label for="billTax">Tax (%)</label><input id="billTax" type="text" inputmode="decimal" maxlength="7" value="0" autocomplete="off"></div>
+    <div><label for="billTip">Tip (%)</label><input id="billTip" type="text" inputmode="decimal" maxlength="7" value="15" autocomplete="off"></div>
+    <div><label for="billTipBase">Calculate tip</label><select id="billTipBase"><option value="before">Before tax</option><option value="after">After tax</option></select></div>
+  </div>
+  <div id="billOrdered" hidden>
+    <h3>What each person ordered</h3>
+    <p class="helper">Enter each person’s subtotal before tax. Divide any shared items among the people who shared them.</p>
+    <div id="billDiners" class="billDiners"></div>
+    <button id="billAdd" type="button">Add person</button>
+  </div>
+  <p id="billError" class="status error" role="status" hidden></p>
+  <div id="billResult">
+    <dl class="interestSummary billSummary">
+      <div class="interestBalance"><dt>Total bill</dt><dd id="billTotal"></dd></div>
+      <div><dt>Subtotal</dt><dd id="billTotalSubtotal"></dd></div>
+      <div><dt>Tax</dt><dd id="billTotalTax"></dd></div>
+      <div><dt>Tip</dt><dd id="billTotalTip"></dd></div>
+    </dl>
+    <h3 id="billSharesTitle">What each person pays</h3>
+    <table class="unitTable" aria-labelledby="billSharesTitle"><thead><tr><th scope="col">Person</th><th scope="col">Pays</th></tr></thead><tbody id="billShares"></tbody></table>
+    <p class="helper interestNote">Extra cents from rounding go to the closest shares first, in list order for ties, so the shares always add up to the bill.</p>
+  </div>
+</div></section>

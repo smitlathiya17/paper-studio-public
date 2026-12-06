@@ -1,0 +1,39 @@
+<section id="dateTimePane" class="card" aria-labelledby="dtHeading" hidden><div class="work interestWork">
+  <h2 id="dtHeading">Date &amp; Time Calculator</h2>
+  <p>Count days, find a deadline, or convert a local time to another time zone.</p>
+  <div class="dtMode"><label for="dtMode">Calculation</label><select id="dtMode"><option value="diff">Days between dates</option><option value="add">Add or subtract days</option><option value="zones">Convert time zones</option><option value="age">Age Calculator</option><option value="vacation">Vacation Days Calculator</option></select></div>
+  <div id="dtDiff">
+    <div class="interestInputs">
+      <div><label for="dtStart">Start date</label><input id="dtStart" type="date"></div>
+      <div><label for="dtEnd">End date</label><input id="dtEnd" type="date"></div>
+    </div>
+    <p class="helper">Excludes the start date and includes the end date. Weekdays are Monday to Friday; holidays are not excluded.</p>
+  </div>
+  <div id="dtAdd" hidden>
+    <div class="interestInputs">
+      <div><label for="dtAnchor">Starting date</label><input id="dtAnchor" type="date"></div>
+      <div><label for="dtAmount">Days to add</label><input id="dtAmount" type="number" step="1" min="-36500" max="36500" value="7"></div>
+      <div><label for="dtCount">Count</label><select id="dtCount"><option value="calendar">Calendar days</option><option value="weekdays">Weekdays only</option></select></div>
+    </div>
+    <p class="helper">Use a negative number to go backward. Weekdays skip weekends, not holidays.</p>
+  </div>
+  <div id="dtZones" hidden>
+    <div class="interestInputs dtZoneGrid">
+      <div><label for="dtZoneDate">Local date</label><input id="dtZoneDate" type="date"></div>
+      <div><label for="dtTime">Local time</label><input id="dtTime" type="time" value="09:00"></div>
+      <div><label for="dtFrom">From time zone</label><select id="dtFrom"></select></div>
+      <div><label for="dtTo">To time zone</label><select id="dtTo"></select></div>
+    </div>
+    <p class="helper">Uses the time-zone and daylight saving rules installed in your browser.</p>
+  </div>
+  <div id="dtAge" hidden>
+    <div class="interestInputs">
+      <div><label for="dtBirth">Date of birth</label><input id="dtBirth" type="date" autocomplete="off"></div>
+      <div><label for="dtAsOf">Age as of</label><input id="dtAsOf" type="date" autocomplete="off"></div>
+      <div class="dtToday"><button id="dtUseToday" type="button">Use today</button></div>
+    </div>
+    <p class="helper">If the birth day doesn’t exist in a month, this calculator uses that month’s last day. For example, it uses February 28 in non-leap years for a February 29 birthday.</p>
+  </div>
+  <!-- VACATION_PANE -->
+  <div class="dtResult" id="dtResult" role="status" aria-atomic="true" hidden></div>
+</div></section>

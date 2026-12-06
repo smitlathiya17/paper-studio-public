@@ -1,0 +1,26 @@
+<section id="loanPane" class="card" aria-labelledby="loanHeading" hidden><div class="work interestWork">
+  <h2 id="loanHeading">Loan Calculator</h2>
+  <p>Estimate payments on a fixed-rate loan and see how extra payments could shorten it.</p>
+  <div class="interestInputs">
+    <div><label for="loanAmount">Loan amount (CAD)</label><input id="loanAmount" type="number" min=".01" max="1000000000000" step="any" inputmode="decimal" value="25000"></div>
+    <div><label for="loanRate">Annual interest rate (%)</label><input id="loanRate" type="number" min="0" max="100" step="any" inputmode="decimal" value="6"></div>
+    <div><label for="loanMonths">Loan length (months)</label><input id="loanMonths" type="number" min="1" max="600" step="1" inputmode="numeric" value="60"></div>
+    <div><label for="loanFrequency">Interest compounding</label><select id="loanFrequency"><option value="12">Monthly</option><option value="2">Semiannually (twice a year)</option></select></div>
+    <div><label for="loanExtra">Extra monthly payment (CAD)</label><input id="loanExtra" type="number" min="0" max="1000000000000" step="any" inputmode="decimal" value="0" aria-describedby="loanExtraHint"><small class="helper" id="loanExtraHint">Optional; applied to principal.</small></div>
+  </div>
+  <p id="loanError" class="status error" role="status" hidden></p>
+  <div id="loanResults">
+    <dl class="interestSummary">
+      <div class="interestBalance"><dt>Regular monthly payment</dt><dd id="loanPayment"></dd></div>
+      <div><dt>Total interest</dt><dd id="loanTotalInterest"></dd></div>
+      <div><dt>Total repaid</dt><dd id="loanTotalPaid"></dd></div>
+    </dl>
+    <p id="loanPayoff" class="helper"></p>
+    <p id="loanSavings" class="helper" hidden></p>
+    <h3 id="loanTableTitle">Payment breakdown</h3>
+    <div class="interestTableWrap" role="region" aria-labelledby="loanTableTitle" tabindex="0">
+      <table class="unitTable interestTable" aria-labelledby="loanTableTitle"><thead><tr><th scope="col">Month</th><th scope="col">Payment</th><th scope="col">Principal</th><th scope="col">Interest</th><th scope="col">Balance left</th></tr></thead><tbody id="loanRows"></tbody></table>
+    </div>
+  </div>
+  <p class="helper interestNote">Assumes a fixed rate and payments at the end of each month. Your last payment may be smaller. The estimate excludes fees, insurance and prepayment penalties. Results are rounded for display and may differ from a lender’s schedule.</p>
+</div></section>
